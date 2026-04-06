@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Air Manager - นโยบายต้านฝุ่น PM 2.5</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="gradient-bg"></div>
+
+    <div class="game-container">
+        <header>
+            <h1>City Air Manager</h1>
+            <p class="subtitle">ฝ่ายบริหารจัดการคุณภาพอากาศ 🏢</p>
+        </header>
+        
+        <div class="stats-board">
+            <div class="stat-item budget-stat">
+                <div class="stat-label">💰 งบประมาณ</div>
+                <div class="stat-bar-container">
+                    <div class="stat-bar" id="bar-budget" style="width: 50%;"></div>
+                </div>
+                <div class="stat-value"><span id="budget">50</span>%</div>
+            </div>
+            <div class="stat-item approval-stat">
+                <div class="stat-label">😊 ความสุขชาวเมือง</div>
+                <div class="stat-bar-container">
+                    <div class="stat-bar" id="bar-approval" style="width: 50%;"></div>
+                </div>
+                <div class="stat-value"><span id="approval">50</span>%</div>
+            </div>
+            <div class="stat-item air-stat">
+                <div class="stat-label">🍃 อากาศดี</div>
+                <div class="stat-bar-container">
+                    <div class="stat-bar" id="bar-air" style="width: 50%;"></div>
+                </div>
+                <div class="stat-value"><span id="air">50</span>%</div>
+            </div>
+        </div>
+
+        <div class="event-card" id="event-card">
+            <h2 id="event-title">โหลดข้อมูล...</h2>
+            <p id="event-desc">กำลังเตรียมเหตุการณ์...</p>
+        </div>
+
+        <div class="choices">
+            <button id="btn-choice1" class="btn-primary" onclick="makeChoice(0)">ตัวเลือกที่ 1</button>
+            <button id="btn-choice2" class="btn-primary" onclick="makeChoice(1)">ตัวเลือกที่ 2</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

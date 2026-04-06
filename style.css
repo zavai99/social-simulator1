@@ -1,0 +1,168 @@
+:root {
+    /* กำหนดจานสี (Cybernetic/Tech Theme) */
+    --bg-color: #0d1117;
+    --card-color: rgba(22, 27, 34, 0.95);
+    --text-primary: #e6edf3;
+    --text-secondary: #7d8590;
+    
+    --accent-blue: #00d2ff;
+    --accent-green: #3fb950;
+    --accent-red: #f85149;
+    --accent-glow: 0 0 15px;
+    
+    /* Font หลัก */
+    --font-main: 'Kanit', sans-serif;
+    
+    /* เวลาในการเล่นแอนิเมชัน (ความสมูท) */
+    --smooth-slow: 0.5s ease-out;
+    --smooth-fast: 0.2s ease-in-out;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden; /* ป้องกันแถบเลื่อน (Scrollbar) เด้งมาทำลายความสวย */
+}
+
+/* เอฟเฟกต์ฉากหลังเรืองแสงเคลื่อนที่ (เพิ่มมิติให้กับฉาก) */
+.gradient-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 50%, #1e3a5f 0%, #0d1117 70%);
+    opacity: 0.5;
+    z-index: -1;
+    animation: backgroundPulse 10s infinite alternate;
+}
+
+@keyframes backgroundPulse {
+    0% { transform: scale(1); opacity: 0.4; }
+    100% { transform: scale(1.1); opacity: 0.6; }
+}
+
+.game-container {
+    background-color: var(--card-color);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 210, 255, 0.1);
+    width: 90%;
+    max-width: 550px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px); /* เอฟเฟกต์กระจกฝ้า (Glassmorphism) */
+}
+
+h1 { margin-top: 0; font-weight: 600; font-size: 2.2rem; color: var(--accent-blue); text-shadow: var(--accent-glow) rgba(0, 210, 255, 0.5); }
+.subtitle { color: var(--text-secondary); margin-top: -10px; margin-bottom: 30px; font-weight: 300; }
+
+/* แถบสถิติแบบมีพลัง (Stats Board) */
+.stats-board {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+
+.stat-label { font-size: 0.9rem; color: var(--text-secondary); width: 120px; text-align: left; }
+.stat-value { font-weight: 600; width: 50px; text-align: right; }
+
+.stat-bar-container {
+    flex-grow: 1;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.stat-bar {
+    height: 100%;
+    background-color: var(--accent-blue);
+    width: 50%;
+    transition: width var(--smooth-slow); /* ทำให้แถบวิ่งขึ้นลงนุ่มนวล */
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(0, 210, 255, 0.6);
+}
+
+/* หน้าจอเหตุการณ์ (Event Card) */
+.event-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.01) 0%, rgba(255,255,255,0.05) 100%);
+    padding: 40px 25px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    min-height: 180px;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform var(--smooth-fast), opacity var(--smooth-fast); /* แอนิเมชันตอนเปลี่ยนการ์ด */
+}
+
+/* เอฟเฟกต์ "กากบาท" หรือ "การปัดขวา" (เวลาเลือก) - เดี๋ยวจะใช้ JS เรียกใช้ */
+.card-exit-left { transform: translateX(-150px) rotate(-15deg); opacity: 0; }
+.card-exit-right { transform: translateX(150px) rotate(15deg); opacity: 0; }
+.card-enter { transform: translateY(30px); opacity: 0; }
+.card-idle { transform: translateY(0); opacity: 1; }
+
+.event-card h2 { margin-top: 0; font-weight: 600; color: var(--text-primary); }
+.event-card p { color: var(--text-secondary); line-height: 1.6; font-weight: 300; }
+
+/* ปุ่มตัดสินใจแบบมีมิติและแสงเงา (3D Buttons) */
+.choices { display: flex; flex-direction: column; gap: 15px; }
+
+.btn-primary {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #1e3a5f 0%, #162c4a 100%);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    font-size: 1.1rem;
+    font-weight: 400;
+    cursor: pointer;
+    position: relative;
+    
+    /* เอฟเฟกต์มิติ (3D) และเงา */
+    box-shadow: 0 4px 0 #0f1c2e, 0 6px 20px rgba(0,0,0,0.5);
+    transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
+    overflow: hidden;
+}
+
+/* แสงเรืองแสงตอน Hover (เพิ่มความสมูท) */
+.btn-primary:hover {
+    background: linear-gradient(180deg, #244673 0%, #1c365c 100%);
+    box-shadow: 0 4px 0 #0f1c2e, 0 6px 30px rgba(0, 210, 255, 0.2);
+}
+
+/* แสงสะท้อนเวลาเลื่อนเมาส์ผ่าน (เพิ่มมิติ) */
+.btn-primary::after {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 60%);
+    transform: rotate(30deg); transition: opacity 0.3s; opacity: 0;
+}
+.btn-primary:hover::after { opacity: 1; }
+
+/* เอฟเฟกต์ตอนกดปุ่ม (ปุ่มยุบลงไปจริงๆ เหมือนมีมิติ) */
+.btn-primary:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #0f1c2e, 0 3px 15px rgba(0,0,0,0.5);
+}
+
+/* ปรับสีแถบสถิติเวลาค่ามันเปลี่ยน (สมูทด้วยสี) */
+.flash-good { background-color: var(--accent-green) !important; box-shadow: 0 0 15px var(--accent-green) !important; }
+.flash-bad { background-color: var(--accent-red) !important; box-shadow: 0 0 15px var(--accent-red) !important; }
